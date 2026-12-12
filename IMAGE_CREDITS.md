@@ -36,7 +36,9 @@ Astro at build time. Nothing is hotlinked.
 2. **Hero**: a real photo of a Palma Cutz barber at work, ideally landscape or tall portrait, at least 2000px wide.
 3. **About, Final CTA**: the actual studio interior and chairs.
 4. **Services (tools)**: optional. A shot of the studio's own tools would be better.
-5. **Team**: the roster uses initials. Add headshots only with each person's permission.
+5. **Team**: photos in `src/assets/images/team/` are each staff member's own profile picture from the studio's
+   public Booksy page, matched there by name (Kevin's and Luis's are cropped to head and shoulders). Confirm with
+   the owner that staff are happy to appear on the website, or swap in fresh headshots.
 
 The favicon and the PCS wordmark are original work made for this proposal (SVG in `public/favicon.svg` and
 `src/components/Wordmark.astro`).

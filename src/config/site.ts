@@ -35,6 +35,16 @@ import stylingBlowdry from '../assets/images/styling-blowdry.jpg';
 import stylingUpdo from '../assets/images/styling-updo.jpg';
 import colorBalayage from '../assets/images/color-balayage.jpg';
 import colorWaves from '../assets/images/color-waves.jpg';
+// Staff photos: each person's own profile photo from the studio's Booksy page
+import tmClaudia from '../assets/images/team/claudia.jpg';
+import tmOliver from '../assets/images/team/oliver.jpg';
+import tmAmelya from '../assets/images/team/amelya.jpg';
+import tmAnderson from '../assets/images/team/anderson.jpg';
+import tmAntonio from '../assets/images/team/antonio.jpg';
+import tmLuis from '../assets/images/team/luis.jpg';
+import tmKevin from '../assets/images/team/kevin.jpg';
+import tmAbel from '../assets/images/team/abel.jpg';
+import tmWilber from '../assets/images/team/wilber.jpg';
 
 /* ── 1. SEO ──────────────────────────────────────────────── */
 export const seo = {
@@ -227,19 +237,20 @@ export const services: ServiceCategory[] = [
 ];
 
 /* ── 7. TEAM ─────────────────────────────────────────────────
- * Names and roles as listed on Booksy. Add `photo` later with an
- * owner-supplied headshot (import it like the images below).  */
+ * Names, roles and photos as listed on the studio's Booksy profile
+ * (each photo is that person's own Booksy profile picture).
+ * Remove `photo` to fall back to initials.                     */
 export type TeamMember = { name: string; role: string; photo?: ImageMetadata };
 export const team: TeamMember[] = [
-  { name: 'Claudia', role: 'Stylist' },
-  { name: 'Oliver', role: 'Barber' },
-  { name: 'Amelya', role: 'Barber' },
-  { name: 'Anderson', role: 'Barber' },
-  { name: 'Antonio', role: 'Barber' },
-  { name: 'Luis', role: 'Barber' },
-  { name: 'Kevin', role: 'Barber' },
-  { name: 'Abel El Tio', role: 'Barber' },
-  { name: 'Wilber', role: 'Barber' },
+  { name: 'Claudia', role: 'Stylist', photo: tmClaudia },
+  { name: 'Oliver', role: 'Barber', photo: tmOliver },
+  { name: 'Amelya', role: 'Barber', photo: tmAmelya },
+  { name: 'Anderson', role: 'Barber', photo: tmAnderson },
+  { name: 'Antonio', role: 'Barber', photo: tmAntonio },
+  { name: 'Luis', role: 'Barber', photo: tmLuis },
+  { name: 'Kevin', role: 'Barber', photo: tmKevin },
+  { name: 'Abel El Tio', role: 'Barber', photo: tmAbel },
+  { name: 'Wilber', role: 'Barber', photo: tmWilber },
 ];
 
 /* ── 8. IMAGES ───────────────────────────────────────────────
