@@ -19,22 +19,26 @@
  */
 import type { ImageMetadata } from 'astro';
 
-import heroImg from '../assets/images/hero.jpg';
-import aboutImg from '../assets/images/about.jpg';
-import toolsImg from '../assets/images/tools.jpg';
-import ctaImg from '../assets/images/cta.jpg';
-import fadeTaper from '../assets/images/fade-taper.jpg';
-import fadeClipper from '../assets/images/fade-clipper.jpg';
-import fadeCrop from '../assets/images/fade-crop.jpg';
-import classicScissor from '../assets/images/classic-scissor.jpg';
-import classicGray from '../assets/images/classic-gray.jpg';
-import beardTrim from '../assets/images/beard-trim.jpg';
-import beardLineup from '../assets/images/beard-lineup.jpg';
-import beardMono from '../assets/images/beard-mono.jpg';
-import stylingBlowdry from '../assets/images/styling-blowdry.jpg';
-import stylingUpdo from '../assets/images/styling-updo.jpg';
-import colorBalayage from '../assets/images/color-balayage.jpg';
-import colorWaves from '../assets/images/color-waves.jpg';
+// Studio photos: frames from Palma Cutz Studio's own Instagram reels (@palma_cutz_studio)
+import heroImg from '../assets/images/studio/hero-fade.jpg';
+import aboutImg from '../assets/images/studio/studio-floor.jpg';
+import toolsImg from '../assets/images/studio/studio-products.jpg';
+import ctaImg from '../assets/images/studio/studio-cut.jpg';
+import highSkinFade from '../assets/images/studio/high-skin-fade.jpg';
+import fadeLineup from '../assets/images/studio/fade-lineup.jpg';
+import fadeDesign from '../assets/images/studio/fade-design.jpg';
+import taperCurlyFringe from '../assets/images/studio/taper-curly-fringe.jpg';
+import texturedTaper from '../assets/images/studio/textured-taper.jpg';
+import fringeTaper from '../assets/images/studio/fringe-taper.jpg';
+import wavyCrop from '../assets/images/studio/wavy-crop.jpg';
+import curlyCrop from '../assets/images/studio/curly-crop.jpg';
+import beardFade from '../assets/images/studio/beard-fade.jpg';
+import beardCurls from '../assets/images/studio/beard-curls.jpg';
+import beardTaper from '../assets/images/studio/beard-taper.jpg';
+import styledCurls from '../assets/images/studio/styled-curls.jpg';
+import halfUpCurls from '../assets/images/studio/half-up-curls.jpg';
+import redCurls from '../assets/images/studio/red-curls.jpg';
+import copperLayers from '../assets/images/studio/copper-layers.jpg';
 // Staff photos: each person's own profile photo from the studio's Booksy page
 import tmClaudia from '../assets/images/team/claudia.jpg';
 import tmOliver from '../assets/images/team/oliver.jpg';
@@ -268,10 +272,10 @@ export const staffBookingUrl = (m: TeamMember) =>
 export type SiteImage = { src: ImageMetadata; alt: string; stock: boolean; credit?: string };
 
 export const images = {
-  hero: { src: heroImg, alt: 'Barber in black gloves shaping a client’s curly hair with clippers', stock: true },
-  about: { src: aboutImg, alt: 'Barber holding a comb and scissors while cutting the side of a client’s hair', stock: true },
-  tools: { src: toolsImg, alt: 'Hair clippers, scissors, a comb and styling products on a slate board', stock: true },
-  cta: { src: ctaImg, alt: 'Barbershop interior with leather barber chairs, mirrors and a brick wall', stock: true },
+  hero: { src: heroImg, alt: 'Client with a fresh skin fade and shaped beard under the studio’s hexagon ceiling lights', stock: false },
+  about: { src: aboutImg, alt: 'Inside Palma Cutz Studio: barber stations under the hexagon ceiling lights', stock: false },
+  tools: { src: toolsImg, alt: 'Shelves of grooming and styling products at Palma Cutz Studio', stock: false },
+  cta: { src: ctaImg, alt: 'Barber fading a client’s hair at Palma Cutz Studio', stock: false },
 } satisfies Record<string, SiteImage>;
 
 export type GalleryCategory = 'fades' | 'classic' | 'beards' | 'styling' | 'color';
@@ -284,24 +288,26 @@ export const galleryFilters: { id: 'all' | GalleryCategory; label: string }[] = 
   { id: 'color', label: 'Color' },
 ];
 
-/** Shown under the gallery heading while stock photos are in use. Set to '' once real portfolio photos are added. */
-export const galleryNote =
-  'Reference photography for this preview. These are stock images, not work from the studio, and will be replaced with Palma Cutz portfolio photos.';
-export const galleryTitle = 'Style Inspiration';
+/** Optional line under the gallery heading. */
+export const galleryNote = 'Finished cuts from the chair, taken from the studio’s own Instagram reels.';
+export const galleryTitle = 'Fresh From the Chair';
 
 export const gallery: (SiteImage & { category: GalleryCategory })[] = [
-  { src: fadeTaper, category: 'fades', stock: true, alt: 'Barber running clippers along a client’s skin fade at the back of the head' },
-  { src: colorBalayage, category: 'color', stock: true, alt: 'Long wavy hair with blended blonde balayage, seen from behind' },
-  { src: beardTrim, category: 'beards', stock: true, alt: 'Barber trimming a full beard with scissors and a comb' },
-  { src: fadeClipper, category: 'fades', stock: true, alt: 'Close-up of a barber fading the side of a client’s head with clippers' },
-  { src: classicScissor, category: 'classic', stock: true, alt: 'Barber cutting the top of a client’s hair with scissors over a comb' },
-  { src: stylingUpdo, category: 'styling', stock: true, alt: 'Stylist pinning an updo for a client in a bright salon' },
-  { src: beardLineup, category: 'beards', stock: true, alt: 'Client with a lined-up beard as a gloved barber holds his head steady' },
-  { src: fadeCrop, category: 'fades', stock: true, alt: 'Barber in a cap adjusting a client’s textured crop with a fade' },
-  { src: stylingBlowdry, category: 'styling', stock: true, alt: 'Stylist blow-drying shoulder-length hair with a round brush' },
-  { src: classicGray, category: 'classic', stock: true, alt: 'Barber cutting a client’s gray hair with scissors' },
-  { src: beardMono, category: 'beards', stock: true, alt: 'Black-and-white photo of a beard being trimmed with scissors' },
-  { src: colorWaves, category: 'color', stock: true, alt: 'Loose waves in ash and silver tones' },
+  { src: highSkinFade, category: 'fades', stock: false, alt: 'High skin fade with a short textured top, seen from the side' },
+  { src: beardTaper, category: 'beards', stock: false, alt: 'Taper fade with a neatly trimmed beard and moustache' },
+  { src: redCurls, category: 'color', stock: false, alt: 'Bold red color styled in bouncy curls' },
+  { src: texturedTaper, category: 'classic', stock: false, alt: 'Textured cut with a soft taper, side profile' },
+  { src: fadeDesign, category: 'fades', stock: false, alt: 'Fade with a curved razor design and a tall textured top' },
+  { src: styledCurls, category: 'styling', stock: false, alt: 'Long auburn hair styled in loose curls' },
+  { src: beardFade, category: 'beards', stock: false, alt: 'Fade blended into a full, shaped beard' },
+  { src: curlyCrop, category: 'classic', stock: false, alt: 'Curly crop with a low fade on a client in glasses' },
+  { src: fadeLineup, category: 'fades', stock: false, alt: 'Low fade with a sharp line-up' },
+  { src: copperLayers, category: 'color', stock: false, alt: 'Copper-red layered cut blow-dried with volume' },
+  { src: wavyCrop, category: 'classic', stock: false, alt: 'Wavy textured crop with a low taper' },
+  { src: beardCurls, category: 'beards', stock: false, alt: 'Shaped curly top with a sculpted full beard' },
+  { src: taperCurlyFringe, category: 'fades', stock: false, alt: 'Taper fade under a curly, textured fringe' },
+  { src: halfUpCurls, category: 'styling', stock: false, alt: 'Half-up style with long defined curls' },
+  { src: fringeTaper, category: 'classic', stock: false, alt: 'Straight fringe cut with a clean taper' },
 ];
 
 /* ── 9. FAQ ──────────────────────────────────────────────── */

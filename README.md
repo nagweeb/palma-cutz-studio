@@ -4,7 +4,7 @@ A one-page site for Palma Cutz Studio, a barbershop and hair salon at 1170 W Pat
 Built with [Astro](https://astro.build) and TypeScript. It's fully static: no database, no backend, no paid APIs.
 Appointments stay on the studio's existing Booksy page.
 
-> **Status: demo / proposal.** The site is set to **noindex** and uses **stock photos**. See
+> **Status: demo / proposal.** The site is set to **noindex**; photos come from the studio's own Instagram and Booksy. See
 > [Before going live](#before-going-live).
 
 ---
@@ -159,10 +159,10 @@ all crawlers. Set it to `true` only after the owner approves; that also adds the
 - [ ] **Brand**: the PCS monogram and wordmark are a proposal. Use the owner's logo if they have one.
 - [ ] **Copy**: About and FAQ text are drafts written for the demo.
 
-### Stock images to replace
+### Photos
 
-All 16 photos are Unsplash stock and **do not show the studio, its staff or its clients**. See
-[IMAGE_CREDITS.md](IMAGE_CREDITS.md) for the full list, sources, licence and replacement priority.
+All photos are the studio's own: frames from its Instagram reels and the staff's Booksy profile pictures.
+Get the owner's OK to use them. See [IMAGE_CREDITS.md](IMAGE_CREDITS.md) for the full list.
 
 ---
 
