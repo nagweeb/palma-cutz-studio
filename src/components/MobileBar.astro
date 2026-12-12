@@ -1,0 +1,61 @@
+---
+import Icon from './Icon.astro';
+import { business } from '../config/site';
+---
+
+<nav class="mbar" aria-label="Quick actions">
+  <a href={business.phoneHref} class="mbar__item">
+    <Icon name="phone" size={20} />
+    <span>Call</span>
+  </a>
+  <a href={business.directionsUrl} target="_blank" rel="noopener" class="mbar__item">
+    <Icon name="pin" size={20} />
+    <span>Directions</span>
+  </a>
+  <a href={business.bookingUrl} target="_blank" rel="noopener" class="mbar__item mbar__book">
+    <Icon name="calendar" size={20} />
+    <span>Book Now</span>
+  </a>
+</nav>
+
+<style>
+  .mbar { display: none; }
+  @media (max-width: 899px) {
+    .mbar {
+      position: fixed;
+      inset: auto 0 0 0;
+      z-index: 40;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.6fr;
+      height: var(--mobile-bar-h);
+      padding-bottom: env(safe-area-inset-bottom);
+      background: rgba(16, 16, 16, 0.98);
+      border-top: 1px solid var(--line-strong);
+    }
+    .mbar__item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      min-height: 64px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ivory);
+    }
+    .mbar__item + .mbar__item { border-left: 1px solid var(--line); }
+    .mbar__item :global(svg) { color: var(--gold); }
+    .mbar__book {
+      flex-direction: row;
+      gap: 0.6rem;
+      background: var(--gold);
+      color: #101010;
+      font-size: 0.8rem;
+      border-left: 0 !important;
+    }
+    .mbar__book :global(svg) { color: #101010; }
+    .mbar__item:active { opacity: 0.8; }
+  }
+</style>

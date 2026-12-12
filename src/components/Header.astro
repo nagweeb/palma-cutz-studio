@@ -1,0 +1,225 @@
+---
+import Wordmark from './Wordmark.astro';
+import Icon from './Icon.astro';
+import { nav, business } from '../config/site';
+---
+
+<header class="hdr" data-header>
+  <div class="hdr__inner wrap">
+    <a href="#top" class="hdr__brand">
+      <Wordmark /><span class="sr-only">, home</span>
+    </a>
+
+    <nav class="hdr__nav" aria-label="Main">
+      <ul role="list">
+        {nav.map((item) => (
+          <li><a class="ulink" href={item.href}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="hdr__actions">
+      <a class="btn btn--gold btn--sm hdr__book" href={business.bookingUrl} target="_blank" rel="noopener">
+        Book Now
+      </a>
+      <button class="hdr__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-open>
+        <span class="sr-only">Open menu</span>
+        <Icon name="menu" size={26} />
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden data-menu>
+  <div class="mmenu__top wrap">
+    <Wordmark />
+    <button class="mmenu__close" type="button" data-menu-close>
+      <span class="sr-only">Close menu</span>
+      <Icon name="close" size={26} />
+    </button>
+  </div>
+  <nav class="mmenu__nav wrap" aria-label="Mobile">
+    <ol role="list">
+      {nav.map((item, i) => (
+        <li style={`--i:${i}`}>
+          <a href={item.href} data-menu-link>
+            <span class="index-num">{String(i + 1).padStart(2, '0')}</span>
+            <span class="mmenu__label">{item.label}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+  <div class="mmenu__foot wrap">
+    <a class="btn btn--gold" href={business.bookingUrl} target="_blank" rel="noopener">Book Your Appointment <Icon name="arrow" class="arrow" /></a>
+    <a class="btn btn--ghost" href={business.phoneHref}><Icon name="phone" /> {business.phoneDisplay}</a>
+  </div>
+</div>
+
+<style>
+  .hdr {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(10, 10, 10, 0.7), rgba(10, 10, 10, 0));
+    border-bottom: 1px solid transparent;
+    transition: background-color 0.35s var(--ease), border-color 0.35s var(--ease), backdrop-filter 0.35s;
+  }
+  .hdr.is-solid {
+    background: rgba(16, 16, 16, 0.97);
+    border-bottom-color: var(--line);
+  }
+  .hdr__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+  .hdr__brand { display: inline-flex; }
+  .hdr__nav ul {
+    display: flex;
+    gap: clamp(1.25rem, 2.2vw, 2.25rem);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .hdr__nav a { padding-block: 0.5rem; color: var(--ivory); }
+  .hdr__nav a:hover, .hdr__nav a[aria-current='true'] { color: var(--gold); }
+  .hdr__actions { display: flex; align-items: center; gap: 0.75rem; }
+  .hdr__toggle {
+    display: none;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    color: var(--ivory);
+  }
+
+  @media (max-width: 1080px) {
+    .hdr__nav { display: none; }
+    .hdr__toggle { display: inline-flex; }
+  }
+  @media (max-width: 899px) {
+    /* The bottom action bar carries Book Now on phones */
+    .hdr__book { display: none; }
+  }
+
+  /* Mobile menu */
+  .mmenu {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    padding-bottom: env(safe-area-inset-bottom);
+    overflow-y: auto;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+  }
+  .mmenu[hidden] { display: none; }
+  .mmenu.is-open { opacity: 1; transform: none; }
+  .mmenu__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: var(--header-h);
+    border-bottom: 1px solid var(--line);
+  }
+  .mmenu__close {
+    width: 48px;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: -10px;
+  }
+  .mmenu__nav { flex: 1; padding-block: 2rem; }
+  .mmenu__nav a {
+    display: flex;
+    align-items: baseline;
+    gap: 1.25rem;
+    padding-block: 0.65rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .mmenu__label {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-size: clamp(2.2rem, 10vw, 3.25rem);
+    line-height: 1;
+  }
+  .mmenu__nav a:hover .mmenu__label, .mmenu__nav a:focus-visible .mmenu__label { color: var(--gold); }
+  .mmenu.is-open li { animation: mm-in 0.45s var(--ease) both; animation-delay: calc(var(--i) * 40ms + 60ms); }
+  @keyframes mm-in { from { opacity: 0; transform: translateY(12px); } }
+  .mmenu__foot { display: grid; gap: 0.75rem; padding-block: 1.5rem 2rem; }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]')!;
+  const sentinel = document.querySelector('[data-hero]');
+
+  // Solid header once the hero leaves the viewport top
+  const setSolid = () => header.classList.toggle('is-solid', window.scrollY > 40);
+  setSolid();
+  window.addEventListener('scroll', setSolid, { passive: true });
+
+  // Mobile menu
+  const menu = document.querySelector<HTMLElement>('[data-menu]')!;
+  const openBtn = document.querySelector<HTMLButtonElement>('[data-menu-open]')!;
+  const closeBtn = document.querySelector<HTMLButtonElement>('[data-menu-close]')!;
+
+  const focusables = () =>
+    [...menu.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')].filter((el) => el.offsetParent !== null);
+
+  function openMenu() {
+    menu.hidden = false;
+    requestAnimationFrame(() => menu.classList.add('is-open'));
+    openBtn.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+  }
+  function closeMenu(returnFocus = true) {
+    menu.classList.remove('is-open');
+    openBtn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    window.setTimeout(() => (menu.hidden = true), 250);
+    if (returnFocus) openBtn.focus();
+  }
+
+  openBtn.addEventListener('click', openMenu);
+  closeBtn.addEventListener('click', () => closeMenu());
+  menu.querySelectorAll('[data-menu-link]').forEach((a) => a.addEventListener('click', () => closeMenu(false)));
+  menu.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeMenu();
+    if (e.key === 'Tab') {
+      const f = focusables();
+      const first = f[0];
+      const last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  window.matchMedia('(min-width: 1081px)').addEventListener('change', (e) => { if (e.matches && !menu.hidden) closeMenu(false); });
+
+  // Highlight the nav item for the section in view
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.hdr__nav a')];
+  // Observe every top-level section so ones without a nav link (FAQ) clear the highlight
+  const sections = [...document.querySelectorAll<HTMLElement>('main > section[id]')];
+  if (sentinel && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const en of entries) {
+          if (!en.isIntersecting) continue;
+          links.forEach((l) => l.setAttribute('aria-current', String(l.getAttribute('href') === `#${en.target.id}`)));
+        }
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    sections.forEach((s) => io.observe(s));
+  }
+</script>

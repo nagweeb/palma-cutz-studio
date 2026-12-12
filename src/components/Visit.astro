@@ -1,0 +1,205 @@
+---
+import Icon from './Icon.astro';
+import { business, hours, hoursOverrides } from '../config/site';
+import { rangeLabel } from '../lib/hours';
+
+const a = business.address;
+const amenityIcon = { parking: 'parking', card: 'card', accessible: 'accessible', family: 'family', wifi: 'wifi' } as const;
+---
+
+<section class="visit section section--alt" id="visit" aria-labelledby="visit-title">
+  <div class="wrap visit__grid">
+    <div class="visit__info">
+      <p class="eyebrow" data-reveal>Location &amp; hours</p>
+      <h2 id="visit-title" class="h2" data-reveal>Visit the <br /><span class="gold">studio.</span></h2>
+
+      <p class="visit__status" data-reveal>
+        <span class="visit__dot" aria-hidden="true"></span>
+        <span data-open-status>See hours below</span>
+      </p>
+
+      <address class="visit__addr" data-reveal>
+        <strong>{business.name}</strong>
+        {a.street}, {a.suite} <br />
+        {a.city}, {a.state} {a.zip}
+        <a class="visit__phone ulink" href={business.phoneHref}>{business.phoneDisplay}</a>
+      </address>
+
+      <div class="visit__ctas" data-reveal>
+        <a class="btn btn--gold" href={business.bookingUrl} target="_blank" rel="noopener">Book Online <Icon name="arrow" class="arrow" /></a>
+        <a class="btn btn--ghost" href={business.directionsUrl} target="_blank" rel="noopener"><Icon name="pin" /> Get Directions</a>
+        <a class="btn btn--ghost" href={business.phoneHref}><Icon name="phone" /> Call Now</a>
+      </div>
+
+      <div class="visit__hours" data-reveal>
+        <h3 class="visit__sub">Opening hours <span class="muted">· Eastern Time</span></h3>
+        <table>
+          <caption class="sr-only">Weekly opening hours</caption>
+          <tbody>
+            {hours.map((d) => (
+              <tr data-day={d.day}>
+                <th scope="row">{d.name}<span class="visit__today">Today</span></th>
+                <td>{rangeLabel(d)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="visit__override" hidden data-override></p>
+      </div>
+    </div>
+
+    <div class="visit__side">
+      <div class="visit__map" data-reveal>
+        <iframe
+          src={business.mapEmbedUrl}
+          title={`Map showing ${business.name} at ${a.street}, ${a.city}`}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen></iframe>
+        <a class="visit__maplink" href={business.directionsUrl} target="_blank" rel="noopener">
+          Open in Google Maps <Icon name="external" size={14} />
+        </a>
+      </div>
+
+      <div class="visit__amen" data-reveal>
+        <h3 class="visit__sub">Amenities</h3>
+        <ul role="list">
+          {business.amenities.map((x) => (
+            <li><Icon name={amenityIcon[x.key]} size={22} /> {x.label}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ week: hours, overrides: hoursOverrides, tz: business.timezone }} is:inline>
+  window.__PCS_HOURS__ = { week, overrides, tz };
+</script>
+
+<script>
+  import { openStatus, zonedParts } from '../lib/hours';
+  import type { DayHours, HoursOverride } from '../config/site';
+
+  const cfg = (window as unknown as { __PCS_HOURS__: { week: DayHours[]; overrides: HoursOverride[]; tz: string } }).__PCS_HOURS__;
+
+  function update() {
+    const now = new Date();
+    const s = openStatus(now, cfg.tz, cfg.week, cfg.overrides);
+    document.querySelectorAll('[data-open-status]').forEach((el) => (el.textContent = s.text));
+    document.documentElement.classList.toggle('is-open-now', s.open);
+    document.querySelectorAll<HTMLElement>('[data-day]').forEach((row) => {
+      const today = Number(row.dataset.day) === s.weekday;
+      row.classList.toggle('is-today', today);
+      if (today) row.setAttribute('aria-current', 'date');
+      else row.removeAttribute('aria-current');
+    });
+    // Show today's holiday note, if any
+    const z = zonedParts(now, cfg.tz);
+    const iso = z.civil.toISOString().slice(0, 10);
+    const o = cfg.overrides.find((x) => x.date === iso);
+    const note = document.querySelector<HTMLElement>('[data-override]');
+    if (note) {
+      note.hidden = !o;
+      if (o) note.textContent = o.closed ? `Today: closed for ${o.label}.` : `Today: special hours for ${o.label}.`;
+    }
+  }
+  update();
+  window.setInterval(update, 60_000);
+</script>
+
+<style>
+  .visit__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+  }
+  .visit__info .h2 { margin-bottom: 2rem; }
+  .visit__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--line-strong);
+    font-size: 0.875rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+  }
+  .visit__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+  :global(.is-open-now) .visit__dot { background: #7fbf7f; box-shadow: 0 0 0 4px rgba(127, 191, 127, 0.18); }
+
+  .visit__addr { font-style: normal; font-size: 1.15rem; line-height: 1.6; margin-bottom: 2rem; display: grid; }
+  .visit__addr strong { font-family: var(--font-display); text-transform: uppercase; font-weight: 400; font-size: 1.5rem; letter-spacing: 0.02em; margin-bottom: 0.4rem; }
+  .visit__phone { justify-self: start; margin-top: 0.75rem; font-family: var(--font-display); font-size: 1.9rem; color: var(--gold); letter-spacing: 0.03em; }
+
+  .visit__ctas { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 3rem; }
+
+  .visit__sub { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem; }
+  .visit__sub .muted { font-weight: 600; letter-spacing: 0.08em; }
+  .visit__hours table { width: 100%; border-collapse: collapse; border-top: 1px solid var(--line-strong); }
+  .visit__hours tr { border-bottom: 1px solid var(--line); }
+  .visit__hours th, .visit__hours td { padding: 0.8rem 0; font-size: 0.975rem; }
+  .visit__hours th { text-align: left; font-weight: 600; }
+  .visit__hours td { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .visit__today {
+    display: none;
+    margin-left: 0.6rem;
+    padding: 0.1rem 0.45rem;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    background: var(--gold);
+    color: var(--bg);
+    vertical-align: 0.15em;
+  }
+  .visit__hours tr.is-today { background: linear-gradient(90deg, rgba(197, 164, 109, 0.12), transparent); }
+  .visit__hours tr.is-today th { padding-left: 0.75rem; color: var(--ivory); }
+  .visit__hours tr.is-today td { color: var(--ivory); padding-right: 0.25rem; }
+  .visit__hours tr.is-today .visit__today { display: inline-block; }
+  .visit__override { margin-top: 1rem; color: var(--gold); font-size: 0.9rem; }
+
+  .visit__side { display: grid; gap: 2.5rem; align-content: start; }
+  .visit__map { position: relative; aspect-ratio: 4 / 3.4; background: var(--bg-3); border: 1px solid var(--line); }
+  .visit__map iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    filter: grayscale(1) invert(0.92) contrast(0.88) brightness(0.95);
+  }
+  .visit__maplink {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.65rem 1rem;
+    background: var(--bg);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .visit__maplink:hover { color: var(--gold); }
+  .visit__amen ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); border-top: 1px solid var(--line-strong); }
+  .visit__amen li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.95rem;
+  }
+  .visit__amen :global(svg) { color: var(--gold); flex: none; }
+
+  @media (max-width: 1080px) {
+    .visit__grid { grid-template-columns: minmax(0, 1fr); }
+    .visit__map { aspect-ratio: 16 / 10; }
+  }
+  @media (max-width: 560px) {
+    .visit__ctas .btn { flex: 1 1 100%; }
+    .visit__map { aspect-ratio: 1 / 1; }
+  }
+</style>

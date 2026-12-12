@@ -1,0 +1,65 @@
+---
+import Icon from './Icon.astro';
+import { faq, business } from '../config/site';
+---
+
+<section class="faq section" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq__grid">
+    <div class="faq__head">
+      <p class="eyebrow" data-reveal>FAQ</p>
+      <h2 id="faq-title" class="h2" data-reveal>Before <br />you <span class="gold">book.</span></h2>
+      <p class="muted" data-reveal>
+        Something not covered here? Call <a class="ulink" href={business.phoneHref}>{business.phoneDisplay}</a>.
+      </p>
+    </div>
+    <div class="faq__list">
+      {faq.map((f, i) => (
+        <details class="qa" data-reveal style={`--d:${Math.min(i, 4) * 40}ms`} open={i === 0}>
+          <summary>
+            <span>{f.q}</span>
+            <Icon name="plus" size={22} />
+          </summary>
+          <div class="qa__a"><p>{f.a}</p></div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+  }
+  .faq__head { position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; }
+  .faq__head .h2 { margin-bottom: 1.5rem; }
+  .faq__list { border-top: 1px solid var(--line-strong); }
+  .qa { border-bottom: 1px solid var(--line); }
+  .qa summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 64px;
+    padding-block: 1.15rem;
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+    transition: color 0.2s;
+  }
+  .qa summary::-webkit-details-marker { display: none; }
+  .qa summary:hover { color: var(--gold); }
+  .qa summary :global(svg) { flex: none; color: var(--gold); transition: transform 0.3s var(--ease); }
+  .qa[open] summary :global(svg) { transform: rotate(45deg); }
+  .qa__a { padding: 0 3rem 1.5rem 0; color: var(--muted); max-width: 44rem; }
+  .qa[open] .qa__a { animation: qa-in 0.35s var(--ease); }
+  @keyframes qa-in { from { opacity: 0; transform: translateY(-4px); } }
+
+  @media (max-width: 899px) {
+    .faq__grid { grid-template-columns: minmax(0, 1fr); }
+    .faq__head { position: static; }
+    .qa__a { padding-right: 0; }
+  }
+</style>

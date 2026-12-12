@@ -1,0 +1,64 @@
+---
+/** Proposed Palma Cutz Studio wordmark: PCS monogram + stacked type. */
+interface Props {
+  size?: 'sm' | 'lg';
+  class?: string;
+}
+const { size = 'sm', class: cls = '' } = Astro.props;
+---
+
+<span class:list={['wm', `wm--${size}`, cls]}>
+  <svg class="wm__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+    <rect x="1" y="1" width="62" height="62" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.5"></rect>
+    <g fill="none" stroke="var(--gold)" stroke-width="4.2" stroke-linecap="square">
+      <path d="M12 44V20h6.5q5.5 0 5.5 6t-5.5 6H12"></path>
+      <path d="M38 20h-5.5q-5.5 0-5.5 5.5v13q0 5.5 5.5 5.5H38"></path>
+      <path d="M53 20h-6.5q-5 0-5 6t5 6h1q5 0 5 6t-5 6H41.5"></path>
+    </g>
+    <path d="M12 51h41" stroke="currentColor" stroke-opacity=".6" stroke-width="1.4"></path>
+  </svg>
+  <span class="wm__type">
+    <span class="wm__name">Palma Cutz</span>{' '}
+    <span class="wm__sub">Studio</span>
+  </span>
+</span>
+
+<style>
+  .wm {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--ivory);
+    line-height: 1;
+  }
+  .wm__mark { width: 2.5rem; height: 2.5rem; flex: none; }
+  .wm__type { display: flex; flex-direction: column; gap: 0.32rem; }
+  .wm__name {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-size: 1.45rem;
+    letter-spacing: 0.06em;
+    line-height: 0.9;
+  }
+  .wm__sub {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.56rem;
+    font-weight: 700;
+    letter-spacing: 0.62em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding-left: 0.1rem;
+  }
+  .wm__sub::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.6;
+  }
+  .wm--lg .wm__mark { width: 3.5rem; height: 3.5rem; }
+  .wm--lg .wm__name { font-size: 2.2rem; }
+  .wm--lg .wm__sub { font-size: 0.7rem; }
+</style>

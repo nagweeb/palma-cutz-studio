@@ -1,0 +1,142 @@
+---
+import Wordmark from './Wordmark.astro';
+import Icon from './Icon.astro';
+import { business, nav, hours, social } from '../config/site';
+import { rangeLabel } from '../lib/hours';
+
+const a = business.address;
+const year = new Date().getFullYear();
+// Compact hours: group consecutive days with identical hours
+const rows: { days: string; hours: string }[] = [];
+for (const d of hours) {
+  const label = rangeLabel(d);
+  const last = rows[rows.length - 1];
+  if (last && last.hours === label) {
+    last.days = `${last.days.split('–')[0]}–${d.name.slice(0, 3)}`;
+  } else {
+    rows.push({ days: d.name.slice(0, 3), hours: label });
+  }
+}
+const socialIcon = (label: string) => (label.toLowerCase().includes('insta') ? 'instagram' : 'facebook');
+---
+
+<footer class="ftr">
+  <div class="wrap ftr__top">
+    <div class="ftr__brand">
+      <Wordmark size="lg" />
+      <p>{business.shortDescription}</p>
+      {social.length > 0 && (
+        <ul class="ftr__social" role="list">
+          {social.map((s) => (
+            <li>
+              <a href={s.url} target="_blank" rel="noopener" aria-label={`${business.name} on ${s.label}`}>
+                <Icon name={socialIcon(s.label)} size={20} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+
+    <nav class="ftr__col" aria-label="Footer">
+      <h2 class="ftr__h">Explore</h2>
+      <ul role="list">
+        {nav.map((n) => <li><a class="ulink" href={n.href}>{n.label}</a></li>)}
+        <li><a class="ulink" href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+
+    <div class="ftr__col">
+      <h2 class="ftr__h">Visit</h2>
+      <address>
+        {a.street}, {a.suite} <br />{a.city}, {a.state} {a.zip}
+      </address>
+      <p><a class="ulink ftr__phone" href={business.phoneHref}>{business.phoneDisplay}</a></p>
+      <ul role="list" class="ftr__links">
+        <li><a class="ulink" href={business.bookingUrl} target="_blank" rel="noopener">Book on Booksy</a></li>
+        <li><a class="ulink" href={business.directionsUrl} target="_blank" rel="noopener">Google Maps</a></li>
+      </ul>
+    </div>
+
+    <div class="ftr__col">
+      <h2 class="ftr__h">Hours</h2>
+      <dl class="ftr__hours">
+        {rows.map((r) => (
+          <div><dt>{r.days}</dt><dd>{r.hours}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </div>
+
+  <div class="wrap ftr__bottom">
+    <p>© <span data-year>{year}</span> {business.name}. Frederick, Maryland.</p>
+    <a class="ftr__top-btn" href="#top">
+      Back to top <Icon name="arrow-up" size={18} />
+    </a>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = String(new Date().getFullYear())));
+</script>
+
+<style>
+  .ftr { background: #0b0b0b; border-top: 1px solid var(--line); padding-top: clamp(4rem, 8vw, 6rem); }
+  .ftr__top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+    gap: 3rem 2.5rem;
+    padding-bottom: 4rem;
+  }
+  .ftr__brand p { color: var(--muted); font-size: 0.95rem; max-width: 22rem; margin-top: 1.5rem; }
+  .ftr__social { display: flex; gap: 0.5rem; margin-top: 1.5rem; }
+  .ftr__social a {
+    width: 44px; height: 44px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid var(--line-strong);
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .ftr__social a:hover { color: var(--gold); border-color: var(--gold); }
+  .ftr__h { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.25rem; }
+  .ftr__col { font-size: 0.95rem; }
+  .ftr__col ul { display: grid; gap: 0.15rem; }
+  .ftr__col li a { display: inline-block; padding-block: 0.3rem; }
+  .ftr__col address { font-style: normal; color: var(--muted); margin-bottom: 0.75rem; }
+  .ftr__phone { font-weight: 700; }
+  .ftr__links { margin-top: 0.75rem; }
+  .ftr__hours { display: grid; gap: 0.5rem; }
+  .ftr__hours div { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); padding-bottom: 0.5rem; }
+  .ftr__hours dt { font-weight: 600; }
+  .ftr__hours dd { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ftr__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .ftr__top-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    color: var(--ivory);
+  }
+  .ftr__top-btn :global(svg) { color: var(--gold); transition: transform 0.25s var(--ease); }
+  .ftr__top-btn:hover :global(svg) { transform: translateY(-3px); }
+
+  @media (max-width: 1080px) {
+    .ftr__top { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .ftr__top { grid-template-columns: minmax(0, 1fr); }
+    .ftr__bottom { flex-direction: column; align-items: flex-start; }
+  }
+</style>

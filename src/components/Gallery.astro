@@ -1,0 +1,315 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import Icon from './Icon.astro';
+import { gallery, galleryFilters, galleryNote, galleryTitle } from '../config/site';
+
+const labelFor = Object.fromEntries(galleryFilters.map((f) => [f.id, f.label]));
+const items = await Promise.all(
+  gallery.map(async (g) => ({
+    ...g,
+    large: (await getImage({ src: g.src, width: 1600, format: 'webp', quality: 78 })).src,
+  })),
+);
+---
+
+<section class="gal section section--alt" id="gallery" aria-labelledby="gal-title">
+  <div class="wrap">
+    <div class="gal__head">
+      <div>
+        <p class="eyebrow" data-reveal>Gallery</p>
+        <h2 id="gal-title" class="h2" data-reveal>{galleryTitle}</h2>
+      </div>
+      {galleryNote && <p class="gal__note" data-reveal>{galleryNote}</p>}
+    </div>
+
+    <div class="gal__filters" role="group" aria-label="Filter photos" data-reveal>
+      {galleryFilters.map((f, i) => (
+        <button type="button" class="gal__filter" data-filter={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+          {f.label}
+        </button>
+      ))}
+    </div>
+
+    <ul class="gal__grid" role="list" data-gallery>
+      {items.map((g, i) => (
+        <li class="gal__item" data-cat={g.category}>
+          <button
+            type="button"
+            class="gal__btn zoom"
+            data-index={i}
+            data-large={g.large}
+            data-alt={g.alt}
+            data-label={labelFor[g.category]}
+          >
+            <span class="sr-only">View larger:</span>
+            <Picture
+              src={g.src}
+              alt={g.alt}
+              formats={['avif', 'webp']}
+              widths={[360, 540, 760]}
+              sizes="(max-width: 600px) 50vw, (max-width: 1080px) 33vw, 25vw"
+              quality={65}
+              loading="lazy"
+            />
+            <span class="gal__cap">
+              <span><span class="sr-only">, category: </span>{labelFor[g.category]}</span>
+              <Icon name="plus" size={18} />
+            </span>
+          </button>
+        </li>
+      ))}
+    </ul>
+    <p class="gal__empty muted" hidden data-empty>No photos in this category yet.</p>
+  </div>
+
+  <dialog class="lb" aria-label="Photo viewer" data-lightbox>
+    <div class="lb__bar">
+      <p class="lb__count" aria-live="polite"><span data-lb-pos>1</span> / <span data-lb-total>1</span></p>
+      <button type="button" class="lb__close" data-lb-close>
+        <span class="sr-only">Close photo viewer</span>
+        <Icon name="close" size={26} />
+      </button>
+    </div>
+    <figure class="lb__fig">
+      <img class="lb__img" src="" alt="" data-lb-img decoding="async" />
+      <figcaption class="lb__cap"><span class="gold" data-lb-label></span> <span data-lb-alt></span></figcaption>
+    </figure>
+    <button type="button" class="lb__nav lb__nav--prev" data-lb-prev>
+      <span class="sr-only">Previous photo</span><Icon name="chevron-left" size={28} />
+    </button>
+    <button type="button" class="lb__nav lb__nav--next" data-lb-next>
+      <span class="sr-only">Next photo</span><Icon name="chevron-right" size={28} />
+    </button>
+  </dialog>
+</section>
+
+<style>
+  .gal__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+    gap: 1.5rem 4rem;
+    align-items: end;
+    margin-bottom: 2.5rem;
+  }
+  .gal__note {
+    font-size: 0.85rem;
+    color: var(--muted);
+    border-left: 1px solid var(--gold);
+    padding-left: 1rem;
+  }
+  .gal__filters { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; margin-bottom: 2.5rem; border-bottom: 1px solid var(--line); }
+  .gal__filter {
+    position: relative;
+    min-height: 44px;
+    padding-block: 0.6rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+  .gal__filter::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--ease);
+  }
+  .gal__filter:hover { color: var(--ivory); }
+  .gal__filter[aria-pressed='true'] { color: var(--ivory); }
+  .gal__filter[aria-pressed='true']::after { transform: scaleX(1); }
+
+  .gal__grid { columns: 4 240px; column-gap: 0.75rem; }
+  .gal__item {
+    break-inside: avoid;
+    margin-bottom: 0.75rem;
+    animation: gal-in 0.5s var(--ease) both;
+  }
+  .gal__item[hidden] { display: none; }
+  @keyframes gal-in { from { opacity: 0; transform: scale(0.98); } }
+  .gal__btn { position: relative; display: block; width: 100%; background: var(--bg-3); }
+  .gal__btn :global(img) { width: 100%; height: auto; }
+  .gal__cap {
+    position: absolute;
+    inset: auto 0 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2.5rem 1rem 0.9rem;
+    background: linear-gradient(0deg, rgba(10, 10, 10, 0.85), transparent);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+  }
+  .gal__cap :global(svg) { color: var(--gold); }
+  .gal__btn:hover .gal__cap, .gal__btn:focus-visible .gal__cap { opacity: 1; transform: none; }
+  @media (hover: none) { .gal__cap { opacity: 1; transform: none; padding-top: 1.75rem; } }
+
+  /* Lightbox */
+  .lb {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgba(8, 8, 8, 0.97);
+    color: var(--ivory);
+    overflow: hidden;
+  }
+  .lb[open] { display: grid; grid-template-rows: auto 1fr; animation: lb-in 0.3s var(--ease); }
+  .lb::backdrop { background: rgba(0, 0, 0, 0.8); }
+  @keyframes lb-in { from { opacity: 0; } }
+  .lb__bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: max(0.75rem, env(safe-area-inset-top)) var(--gutter) 0.75rem;
+  }
+  .lb__count { font-size: 0.8rem; letter-spacing: 0.2em; color: var(--muted); }
+  .lb__close { width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; margin-right: -10px; }
+  .lb__fig {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    min-height: 0;
+    padding: 0 clamp(1rem, 7vw, 6rem) max(1.25rem, env(safe-area-inset-bottom));
+    touch-action: pan-y;
+  }
+  .lb__img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+    transition: opacity 0.25s var(--ease);
+  }
+  .lb__img.is-loading { opacity: 0; }
+  .lb__cap { text-align: center; font-size: 0.875rem; color: var(--muted); padding-top: 1rem; }
+  .lb__cap .gold { font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.72rem; margin-right: 0.5rem; }
+  .lb__nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 52px;
+    height: 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line-strong);
+    background: rgba(16, 16, 16, 0.6);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .lb__nav:hover { border-color: var(--gold); color: var(--gold); }
+  .lb__nav--prev { left: clamp(0.5rem, 2vw, 2rem); }
+  .lb__nav--next { right: clamp(0.5rem, 2vw, 2rem); }
+
+  @media (max-width: 899px) {
+    .gal__head { grid-template-columns: minmax(0, 1fr); }
+    .gal__grid { columns: 2; column-gap: 0.5rem; }
+    .gal__item { margin-bottom: 0.5rem; }
+    .lb__nav { top: auto; bottom: max(1rem, env(safe-area-inset-bottom)); transform: none; width: 48px; height: 48px; }
+    .lb__fig { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+  }
+</style>
+
+<script>
+  const grid = document.querySelector<HTMLElement>('[data-gallery]')!;
+  const filters = [...document.querySelectorAll<HTMLButtonElement>('.gal__filter')];
+  const items = [...grid.querySelectorAll<HTMLElement>('.gal__item')];
+  const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+
+  filters.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter;
+      filters.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      let shown = 0;
+      items.forEach((it) => {
+        const show = f === 'all' || it.dataset.cat === f;
+        it.hidden = !show;
+        if (show) {
+          shown++;
+          // restart entry animation
+          it.style.animation = 'none';
+          void it.offsetWidth;
+          it.style.animation = '';
+        }
+      });
+      empty.hidden = shown > 0;
+    }),
+  );
+
+  // Lightbox
+  const lb = document.querySelector<HTMLDialogElement>('[data-lightbox]')!;
+  const img = lb.querySelector<HTMLImageElement>('[data-lb-img]')!;
+  const pos = lb.querySelector('[data-lb-pos]')!;
+  const total = lb.querySelector('[data-lb-total]')!;
+  const label = lb.querySelector('[data-lb-label]')!;
+  const altEl = lb.querySelector('[data-lb-alt]')!;
+  let list: HTMLButtonElement[] = [];
+  let cur = 0;
+  let opener: HTMLElement | null = null;
+
+  const show = (i: number) => {
+    cur = (i + list.length) % list.length;
+    const b = list[cur];
+    img.classList.add('is-loading');
+    img.onload = () => img.classList.remove('is-loading');
+    img.src = b.dataset.large!;
+    img.alt = b.dataset.alt!;
+    label.textContent = b.dataset.label!;
+    altEl.textContent = b.dataset.alt!;
+    pos.textContent = String(cur + 1);
+    total.textContent = String(list.length);
+    // Preload neighbours
+    [cur + 1, cur - 1].forEach((n) => {
+      const nb = list[(n + list.length) % list.length];
+      if (nb) new Image().src = nb.dataset.large!;
+    });
+  };
+
+  grid.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.gal__btn');
+    if (!b) return;
+    list = items.filter((it) => !it.hidden).map((it) => it.querySelector<HTMLButtonElement>('.gal__btn')!);
+    opener = b;
+    show(list.indexOf(b));
+    lb.showModal();
+    document.body.style.overflow = 'hidden';
+  });
+
+  lb.querySelector('[data-lb-prev]')!.addEventListener('click', () => show(cur - 1));
+  lb.querySelector('[data-lb-next]')!.addEventListener('click', () => show(cur + 1));
+  lb.querySelector('[data-lb-close]')!.addEventListener('click', () => lb.close());
+  lb.addEventListener('close', () => {
+    document.body.style.overflow = '';
+    opener?.focus();
+  });
+  lb.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') show(cur + 1);
+    if (e.key === 'ArrowLeft') show(cur - 1);
+  });
+  // Click on the dark backdrop area closes
+  lb.addEventListener('click', (e) => {
+    if (e.target === lb || (e.target as HTMLElement).classList.contains('lb__fig')) lb.close();
+  });
+
+  // Swipe
+  let x0: number | null = null;
+  let y0 = 0;
+  lb.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  lb.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    const dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+</script>

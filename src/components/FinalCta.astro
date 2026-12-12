@@ -1,0 +1,60 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import { business, images } from '../config/site';
+---
+
+<section class="cta" aria-labelledby="cta-title">
+  <div class="cta__bg" aria-hidden="true">
+    <Picture
+      src={images.cta.src}
+      alt=""
+      formats={['avif', 'webp']}
+      widths={[640, 1024, 1440, 1920]}
+      sizes="100vw"
+      quality={65}
+      loading="lazy"
+    />
+  </div>
+  <div class="wrap cta__inner">
+    <p class="eyebrow" data-reveal>Book online · Frederick, MD</p>
+    <h2 id="cta-title" class="display cta__title" data-reveal>Ready for a <br />fresh cut<span class="gold">?</span></h2>
+    <p class="cta__sub" data-reveal>Choose your service, pick your professional and reserve your next appointment.</p>
+    <div class="cta__actions" data-reveal>
+      <a class="btn btn--gold" href={business.bookingUrl} target="_blank" rel="noopener">Book Now <Icon name="arrow" class="arrow" /></a>
+      <a class="cta__phone ulink" href={business.phoneHref}><Icon name="phone" size={20} /> {business.phoneDisplay}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta {
+    position: relative;
+    isolation: isolate;
+    padding-block: clamp(7rem, 16vw, 13rem);
+    overflow: hidden;
+  }
+  .cta__bg { position: absolute; inset: 0; z-index: -1; }
+  .cta__bg :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; filter: saturate(0.7); }
+  .cta__bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 60%, rgba(16, 16, 16, 0.55), rgba(16, 16, 16, 0.88) 70%),
+      linear-gradient(0deg, rgba(16, 16, 16, 0.6), rgba(16, 16, 16, 0.3));
+  }
+  .cta__title { font-size: clamp(3.5rem, 11vw, 9.5rem); margin-bottom: 1.75rem; }
+  .cta__sub { font-size: clamp(1.05rem, 1.5vw, 1.25rem); color: #d9d5cc; max-width: 32rem; margin-bottom: 2.5rem; }
+  .cta__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2.25rem; }
+  .cta__phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 48px;
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    letter-spacing: 0.04em;
+  }
+  .cta__phone :global(svg) { color: var(--gold); }
+</style>

@@ -1,0 +1,244 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import { services, servicesNotice, business, images } from '../config/site';
+
+const dur = (m: number | null) => {
+  if (!m) return null;
+  const h = Math.floor(m / 60);
+  const r = m % 60;
+  return h ? `${h} hr${r ? ` ${r} min` : ''}` : `${r} min`;
+};
+---
+
+<section class="svc section section--alt" id="services" aria-labelledby="svc-title">
+  <div class="wrap svc__grid">
+    <header class="svc__intro">
+      <p class="eyebrow" data-reveal>Services &amp; pricing</p>
+      <h2 id="svc-title" class="h2" data-reveal>The <br />menu<span class="gold">.</span></h2>
+      <p class="lede" data-reveal>
+        Men’s haircuts, skin fades and beard grooming from our barbers. Women’s cuts, color, balayage and event styling
+        from our stylist. Starting prices below, final price set by the professional you book.
+      </p>
+      <div class="svc__img zoom" data-reveal>
+        <Picture
+          src={images.tools.src}
+          alt={images.tools.alt}
+          formats={['avif', 'webp']}
+          widths={[400, 640, 900]}
+          sizes="(max-width: 899px) 100vw, 30vw"
+          quality={70}
+        />
+      </div>
+    </header>
+
+    <div class="svc__menu" data-tabs>
+      <div class="svc__tabs" role="tablist" aria-label="Service categories">
+        {services.map((cat, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${cat.id}`}
+            aria-controls={`panel-${cat.id}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+            class="svc__tab"
+          >
+            {cat.label}
+            <span class="svc__count">{cat.items.length}</span>
+          </button>
+        ))}
+      </div>
+
+      {services.map((cat, i) => (
+        <div
+          class:list={['svc__panel', { 'is-active': i === 0 }]}
+          role="tabpanel"
+          id={`panel-${cat.id}`}
+          aria-labelledby={`tab-${cat.id}`}
+          tabindex="0"
+        >
+          <h3 class="svc__panel-title">{cat.label}</h3>
+          {cat.pricedWith && (
+            <p class="svc__with">Example pricing with <strong>{cat.pricedWith}</strong>. Other professionals may differ.</p>
+          )}
+          <ul class="svc__list" role="list">
+            {cat.items.map((s) => (
+              <li class="svc__item">
+                <div class="svc__row">
+                  <h4 class="svc__name">{s.name}</h4>
+                  <span class="svc__dots" aria-hidden="true"></span>
+                  <span class="svc__price">
+                    {s.price ? (
+                      <><span class="sr-only">from </span>{s.price}</>
+                    ) : (
+                      <a class="ulink" href={business.bookingUrl} target="_blank" rel="noopener">See Booksy</a>
+                    )}
+                  </span>
+                </div>
+                <p class="svc__meta">
+                  {dur(s.minutes) && <span class="svc__dur"><Icon name="clock" size={14} /> {dur(s.minutes)}</span>}
+                  <span>{s.note}</span>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+
+      <div class="svc__foot">
+        <p class="svc__notice">
+          <Icon name="calendar" size={18} />
+          {servicesNotice}
+        </p>
+        <a class="btn btn--gold" href={business.bookingUrl} target="_blank" rel="noopener">
+          View All Services &amp; Book <Icon name="arrow" class="arrow" />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .svc__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: start;
+  }
+  .svc__intro { position: sticky; top: calc(var(--header-h) + 2rem); }
+  .svc__intro .h2 { margin-bottom: 1.75rem; }
+  .svc__intro .lede { margin-bottom: 2.5rem; font-size: 1rem; }
+  .svc__img { aspect-ratio: 3 / 2; background: var(--bg-3); }
+  .svc__img :global(img) { width: 100%; height: 100%; object-fit: cover; }
+
+  .svc__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+  }
+  .svc__tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 44px;
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 2px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+  }
+  .svc__tab:hover { color: var(--ivory); border-color: var(--ivory); }
+  .svc__tab[aria-selected='true'] { background: var(--ivory); border-color: var(--ivory); color: var(--bg); }
+  .svc__count { font-size: 0.68rem; opacity: 0.85; }
+
+  :global(.js) .svc__panel:not(.is-active) { display: none; }
+  .svc__panel { animation: panel-in 0.45s var(--ease); }
+  .svc__panel:focus-visible { outline-offset: 8px; }
+  @keyframes panel-in { from { opacity: 0; transform: translateY(8px); } }
+  .svc__panel + .svc__panel { margin-top: 3rem; }
+  :global(.js) .svc__panel + .svc__panel { margin-top: 0; }
+  .svc__panel-title { font-family: var(--font-display); text-transform: uppercase; font-size: 2rem; margin-bottom: 0.5rem; }
+  .svc__with { font-size: 0.875rem; color: var(--muted); margin-bottom: 1.25rem; }
+  .svc__with strong { color: var(--gold); font-weight: 700; }
+
+  .svc__list { border-top: 1px solid var(--line-strong); }
+  .svc__item { padding-block: 1.15rem; border-bottom: 1px solid var(--line); }
+  .svc__row { display: flex; align-items: baseline; gap: 0.75rem; }
+  .svc__name { font-size: 1.05rem; font-weight: 700; letter-spacing: 0.01em; line-height: 1.3; }
+  .svc__dots { flex: 1; min-width: 1.5rem; border-bottom: 1px dotted var(--line-strong); transform: translateY(-4px); }
+  .svc__price {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .svc__price a { font-family: var(--font-body); font-size: 0.85rem; font-weight: 700; }
+  .svc__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin-top: 0.3rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .svc__dur { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--ivory); font-weight: 600; white-space: nowrap; }
+  .svc__dur :global(svg) { color: var(--gold); }
+
+  .svc__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    margin-top: 2.5rem;
+    padding: 1.5rem;
+    border: 1px solid var(--line-strong);
+    background: var(--bg);
+  }
+  .svc__notice { display: flex; gap: 0.75rem; max-width: 26rem; font-size: 0.9rem; color: var(--ivory); }
+  .svc__notice :global(svg) { color: var(--gold); flex: none; margin-top: 0.2rem; }
+
+  @media (max-width: 899px) {
+    .svc__grid { grid-template-columns: minmax(0, 1fr); }
+    .svc__intro { position: static; }
+    .svc__img { display: none; }
+    .svc__tabs {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      margin-inline: calc(var(--gutter) * -1);
+      padding-inline: var(--gutter);
+      scrollbar-width: none;
+      scroll-snap-type: x proximity;
+      position: sticky;
+      top: var(--header-h);
+      z-index: 5;
+      background: var(--bg-2);
+      padding-block: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .svc__tabs::-webkit-scrollbar { display: none; }
+    .svc__tab { scroll-snap-align: start; }
+    .svc__foot { flex-direction: column; align-items: stretch; }
+    .svc__foot .btn { white-space: normal; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')!)!);
+
+    const select = (i: number, focus = false) => {
+      tabs.forEach((t, j) => {
+        const on = i === j;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        panels[j].classList.toggle('is-active', on);
+      });
+      if (focus) tabs[i].focus();
+      tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+    };
+
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(i));
+      t.addEventListener('keydown', (e) => {
+        const n = tabs.length;
+        let k = -1;
+        if (e.key === 'ArrowRight') k = (i + 1) % n;
+        if (e.key === 'ArrowLeft') k = (i - 1 + n) % n;
+        if (e.key === 'Home') k = 0;
+        if (e.key === 'End') k = n - 1;
+        if (k >= 0) { e.preventDefault(); select(k, true); }
+      });
+    });
+  });
+</script>

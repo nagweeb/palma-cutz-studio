@@ -1,0 +1,85 @@
+---
+import Icon from './Icon.astro';
+import { ratings, business } from '../config/site';
+
+const platforms = [
+  { ...ratings.google, url: business.googleReviewsUrl, cta: 'Read Google Reviews' },
+  { ...ratings.booksy, url: business.booksyReviewsUrl, cta: 'Read Booksy Reviews' },
+];
+---
+
+<section class="rev section" id="reviews" aria-labelledby="rev-title">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>Reviews</p>
+    <h2 id="rev-title" class="h2 rev__title" data-reveal>What our <br />clients <span class="gold">say.</span></h2>
+
+    <div class="rev__grid">
+      <div class="rev__scores">
+        {platforms.map((p, i) => (
+          <article class="score" data-reveal style={`--d:${i * 80}ms`}>
+            <h3 class="score__label">{p.label}</h3>
+            <p class="score__num">
+              {p.score}<span class="score__of">/{p.outOf}</span>
+            </p>
+            <p class="score__stars" role="img" aria-label={`${p.score} out of ${p.outOf} stars`}>
+              {[0, 1, 2, 3, 4].map(() => <Icon name="star" size={16} />)}
+            </p>
+            <p class="score__count">{p.count} reviews on {p.label}</p>
+            <a class="btn btn--ghost btn--sm" href={p.url} target="_blank" rel="noopener">
+              {p.cta} <Icon name="external" size={14} />
+            </a>
+          </article>
+        ))}
+        <p class="rev__asof">Ratings as of {ratings.asOf}.</p>
+      </div>
+
+      <div class="rev__themes">
+        <p class="rev__intro" data-reveal>Across Google and Booksy, clients tend to mention the same things:</p>
+        <ol class="themes" role="list">
+          {ratings.themes.map((t, i) => (
+            <li data-reveal style={`--d:${(i % 2) * 70}ms`}>
+              <span class="index-num">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{t.title}</h3>
+              <p>{t.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .rev__title { margin-bottom: clamp(3rem, 6vw, 5rem); }
+  .rev__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+  }
+  .rev__scores { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1px; background: var(--line); align-self: start; border: 1px solid var(--line); }
+  .score { background: var(--bg); padding: 1.75rem 1.5rem; display: flex; flex-direction: column; align-items: flex-start; }
+  .score__label { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+  .score__num { font-family: var(--font-display); font-size: clamp(4rem, 7vw, 5.5rem); line-height: 1; margin-top: 0.75rem; }
+  .score__of { font-size: 0.4em; color: var(--muted); margin-left: 0.1em; }
+  .score__stars { display: flex; gap: 2px; color: var(--gold); margin: 0.6rem 0 0.4rem; }
+  .score__stars :global(svg) { fill: currentColor; stroke: none; }
+  .score__count { font-size: 0.875rem; color: var(--muted); margin-bottom: 1.5rem; }
+  .score .btn { margin-top: auto; white-space: normal; text-align: left; }
+  .rev__asof { grid-column: 1 / -1; background: var(--bg); font-size: 0.78rem; color: var(--muted); padding: 0.85rem 1.5rem; }
+
+  .rev__intro { font-size: 1.15rem; margin-bottom: 1.5rem; max-width: 32rem; }
+  .themes { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line-strong); }
+  .themes li { padding: 1.5rem 1.5rem 1.5rem 0; border-bottom: 1px solid var(--line); }
+  .themes li:nth-child(even) { padding-left: 1.5rem; padding-right: 0; border-left: 1px solid var(--line); }
+  .themes h3 { font-size: 1.05rem; font-weight: 800; margin: 0.5rem 0 0.3rem; }
+  .themes p { font-size: 0.95rem; color: var(--muted); line-height: 1.55; }
+
+  @media (max-width: 1080px) {
+    .rev__grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .rev__scores { grid-template-columns: minmax(0, 1fr); }
+    .themes { grid-template-columns: minmax(0, 1fr); }
+    .themes li:nth-child(even) { padding-left: 0; border-left: 0; }
+  }
+</style>

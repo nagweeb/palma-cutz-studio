@@ -1,0 +1,64 @@
+---
+/**
+ * Custom line icons (24×24, 1.5px stroke). Usage: <Icon name="phone" />
+ */
+interface Props {
+  name: keyof typeof paths;
+  class?: string;
+  size?: number;
+  label?: string;
+}
+
+const paths = {
+  arrow: '<path d="M4 12h15M13 6l6 6-6 6"/>',
+  'arrow-up': '<path d="M12 20V5M6 11l6-6 6 6"/>',
+  'chevron-left': '<path d="M15 5l-7 7 7 7"/>',
+  'chevron-right': '<path d="M9 5l7 7-7 7"/>',
+  close: '<path d="M5 5l14 14M19 5L5 19"/>',
+  menu: '<path d="M3 7h18M3 12h18M9 17h12"/>',
+  plus: '<path d="M12 4v16M4 12h16"/>',
+  phone:
+    '<path d="M6.6 3.5h2.6l1.4 4.1-2 1.3a11 11 0 0 0 6.5 6.5l1.3-2 4.1 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/>',
+  pin: '<path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/>',
+  calendar:
+    '<rect x="3.5" y="5" width="17" height="15.5" rx="1"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8 13.5h2M14 13.5h2M8 17h2"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  scissors:
+    '<circle cx="6.5" cy="7" r="2.75"/><circle cx="6.5" cy="17" r="2.75"/><path d="M8.7 8.6 20 17.5M8.7 15.4 20 6.5"/>',
+  clipper:
+    '<path d="M8 3.5h8v3H8z"/><path d="M8.5 6.5h7l-1 13.5a1 1 0 0 1-1 .9h-3a1 1 0 0 1-1-.9z"/><path d="M10.5 10.5h3M10.5 13.5h3"/>',
+  razor:
+    '<path d="M3.5 14.5 14 4l3 3-8.5 8.5"/><path d="M8.5 15.5 6 18l1.5 2.5L20.5 7.5"/><path d="M14 4l2.5-.5"/>',
+  family:
+    '<circle cx="8" cy="6" r="2.25"/><path d="M4.5 21v-6.5a3.5 3.5 0 0 1 7 0V21"/><circle cx="16.5" cy="10.5" r="1.75"/><path d="M13.75 21v-4.25a2.75 2.75 0 0 1 5.5 0V21"/>',
+  star: '<path d="m12 3.5 2.6 5.5 6 .7-4.4 4.1 1.2 5.9L12 16.8l-5.4 2.9 1.2-5.9L3.4 9.7l6-.7z"/>',
+  parking: '<rect x="4" y="3.5" width="16" height="17" rx="1"/><path d="M10 16.5v-9h3a2.75 2.75 0 0 1 0 5.5h-3"/>',
+  card: '<rect x="3" y="5.5" width="18" height="13" rx="1"/><path d="M3 9.5h18M6.5 14.5h4"/>',
+  accessible:
+    '<circle cx="12" cy="4.5" r="1.75"/><path d="M6.5 8.5H17.5M12 8.5v5h4l2 5.5"/><path d="M9.5 12.2A5 5 0 1 0 15 19"/>',
+  wifi: '<path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r=".9" fill="currentColor"/>',
+  instagram:
+    '<rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="3.9"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor"/>',
+  facebook: '<path d="M14 21v-7.5h2.7l.4-3.2H14V8.4c0-.9.3-1.6 1.6-1.6h1.6V4a21 21 0 0 0-2.4-.1c-2.4 0-4 1.4-4 4.1v2.3H8.1v3.2h2.7V21"/>',
+  external: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+} as const;
+
+const { name, class: cls = '', size = 24, label } = Astro.props;
+---
+
+<svg
+  class={cls}
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  focusable="false"
+  set:html={paths[name]}
+/>
