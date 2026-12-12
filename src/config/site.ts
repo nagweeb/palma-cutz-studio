@@ -239,19 +239,25 @@ export const services: ServiceCategory[] = [
 /* ── 7. TEAM ─────────────────────────────────────────────────
  * Names, roles and photos as listed on the studio's Booksy profile
  * (each photo is that person's own Booksy profile picture).
- * Remove `photo` to fall back to initials.                     */
-export type TeamMember = { name: string; role: string; photo?: ImageMetadata };
+ * Remove `photo` to fall back to initials.
+ * `booksyId` is the number at the end of the person's Booksy page
+ * (…/staffer/1496938); their "Book with" link opens that page.   */
+export type TeamMember = { name: string; role: string; photo?: ImageMetadata; booksyId?: number };
 export const team: TeamMember[] = [
-  { name: 'Claudia', role: 'Stylist', photo: tmClaudia },
-  { name: 'Oliver', role: 'Barber', photo: tmOliver },
-  { name: 'Amelya', role: 'Barber', photo: tmAmelya },
-  { name: 'Anderson', role: 'Barber', photo: tmAnderson },
-  { name: 'Antonio', role: 'Barber', photo: tmAntonio },
-  { name: 'Luis', role: 'Barber', photo: tmLuis },
-  { name: 'Kevin', role: 'Barber', photo: tmKevin },
-  { name: 'Abel El Tio', role: 'Barber', photo: tmAbel },
-  { name: 'Wilber', role: 'Barber', photo: tmWilber },
+  { name: 'Claudia', role: 'Stylist', photo: tmClaudia, booksyId: 1496938 },
+  { name: 'Oliver', role: 'Barber', photo: tmOliver, booksyId: 1689404 },
+  { name: 'Amelya', role: 'Barber', photo: tmAmelya, booksyId: 1502405 },
+  { name: 'Anderson', role: 'Barber', photo: tmAnderson, booksyId: 1286051 },
+  { name: 'Antonio', role: 'Barber', photo: tmAntonio, booksyId: 1406322 },
+  { name: 'Luis', role: 'Barber', photo: tmLuis, booksyId: 1239190 },
+  { name: 'Kevin', role: 'Barber', photo: tmKevin, booksyId: 1246491 },
+  { name: 'Abel El Tio', role: 'Barber', photo: tmAbel, booksyId: 1236456 },
+  { name: 'Wilber', role: 'Barber', photo: tmWilber, booksyId: 1127081 },
 ];
+
+/** A team member's own Booksy page, or the studio page if no ID is set. */
+export const staffBookingUrl = (m: TeamMember) =>
+  m.booksyId ? `${business.bookingUrl}/staffer/${m.booksyId}` : business.bookingUrl;
 
 /* ── 8. IMAGES ───────────────────────────────────────────────
  * To swap a photo: replace the file in src/assets/images/ with a

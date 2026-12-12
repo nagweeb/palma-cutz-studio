@@ -1,7 +1,7 @@
 ---
 import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
-import { team, business } from '../config/site';
+import { team, staffBookingUrl } from '../config/site';
 
 const initials = (name: string) =>
   name
@@ -42,7 +42,7 @@ const count = words[team.length] ?? String(team.length);
             <h3 class="tm__name">{m.name}</h3>
             <p class="tm__role">{m.role}</p>
           </div>
-          <a class="tm__book" href={business.bookingUrl} target="_blank" rel="noopener">
+          <a class="tm__book" href={staffBookingUrl(m)} target="_blank" rel="noopener">
             Book with {m.name.split(' ')[0]}
             <Icon name="arrow" size={18} />
           </a>
