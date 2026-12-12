@@ -4,10 +4,10 @@ import Icon from './Icon.astro';
 import { images } from '../config/site';
 
 const points = [
-  { icon: 'scissors', title: 'Precision haircuts', text: 'Clean lines, even blends and a finish that holds its shape.' },
-  { icon: 'clipper', title: 'Experienced professionals', text: 'Barbers for fades and beards, a stylist for cuts, color and updos.' },
-  { icon: 'family', title: 'Family-friendly', text: 'Kids are welcome, and the team takes its time with them.' },
-  { icon: 'calendar', title: 'Online booking', text: 'Pick your service, professional and time on Booksy, any hour.' },
+  { icon: 'clipper', title: 'Fades and beards', text: 'Skin, low and high fades, tapers, line-ups, razor designs and beard shape-ups.' },
+  { icon: 'scissors', title: 'Cuts and color', text: 'Claudia does women’s cuts, color, balayage and updos.' },
+  { icon: 'family', title: 'Kids welcome', text: 'Book them like any other cut.' },
+  { icon: 'calendar', title: 'Book any barber', text: 'Pick who and when on Booksy, day or night.' },
 ] as const;
 ---
 
@@ -19,9 +19,9 @@ const points = [
           src={images.about.src}
           alt={images.about.alt}
           formats={['avif', 'webp']}
-          widths={[480, 720, 960, 1200]}
+          widths={[480, 720, 960, 1280, 1600]}
           sizes="(max-width: 899px) 100vw, 44vw"
-          quality={70}
+          quality={78}
         />
       </div>
       <p class="about__tag"><span class="index-num">01</span> The studio</p>
@@ -29,15 +29,15 @@ const points = [
 
     <div class="about__body">
       <p class="eyebrow" data-reveal>About the studio</p>
-      <h2 id="about-title" class="h2" data-reveal>Your style. <br /><span class="gold">Our craft.</span></h2>
+      <h2 id="about-title" class="h2" data-reveal>The shop on <br /><span class="gold">Patrick Street.</span></h2>
       <div class="about__copy" data-reveal>
         <p>
-          At Palma Cutz Studio, every appointment starts with understanding what you want. Whether you’re coming in for
-          your regular fade, a fresh style or a complete transformation, our team takes the time to get the details right.
+          Palma Cutz Studio is a barbershop and hair salon in Frederick. The barbers handle fades, tapers, line-ups and
+          beards. Claudia, our stylist, does women’s cuts, color and event styling.
         </p>
         <p>
-          Located in Frederick, Maryland, our studio brings together barbering, grooming and professional hair styling in
-          a comfortable, family-friendly environment.
+          Tell your barber what you want or bring a photo. There’s parking, kids are welcome, and every chair takes
+          bookings on Booksy.
         </p>
       </div>
 

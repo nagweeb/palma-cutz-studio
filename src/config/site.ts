@@ -19,10 +19,11 @@
  */
 import type { ImageMetadata } from 'astro';
 
-// Studio photos: frames from Palma Cutz Studio's own Instagram reels (@palma_cutz_studio)
+// Hero, about and services: the owner's own photos from the studio's Google listing.
+// Everything else: frames from the studio's Instagram reels (@palma_cutz_studio).
 import heroImg from '../assets/images/studio/hero-fade.jpg';
 import aboutImg from '../assets/images/studio/studio-floor.jpg';
-import toolsImg from '../assets/images/studio/studio-products.jpg';
+import toolsImg from '../assets/images/studio/studio-team-at-work.jpg';
 import ctaImg from '../assets/images/studio/studio-cut.jpg';
 import highSkinFade from '../assets/images/studio/high-skin-fade.jpg';
 import fadeLineup from '../assets/images/studio/fade-lineup.jpg';
@@ -272,9 +273,9 @@ export const staffBookingUrl = (m: TeamMember) =>
 export type SiteImage = { src: ImageMetadata; alt: string; stock: boolean; credit?: string };
 
 export const images = {
-  hero: { src: heroImg, alt: 'Client with a fresh skin fade and shaped beard under the studio’s hexagon ceiling lights', stock: false },
-  about: { src: aboutImg, alt: 'Inside Palma Cutz Studio: barber stations under the hexagon ceiling lights', stock: false },
-  tools: { src: toolsImg, alt: 'Shelves of grooming and styling products at Palma Cutz Studio', stock: false },
+  hero: { src: heroImg, alt: 'Client with a fresh skin fade and full beard in front of the Palma Cutz logo wall', stock: false },
+  about: { src: aboutImg, alt: 'The empty studio floor: a row of barber chairs under hexagon ceiling lights', stock: false },
+  tools: { src: toolsImg, alt: 'Barbers cutting clients’ hair at a busy row of stations in the studio', stock: false },
   cta: { src: ctaImg, alt: 'Barber fading a client’s hair at Palma Cutz Studio', stock: false },
 } satisfies Record<string, SiteImage>;
 
