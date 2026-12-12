@@ -45,11 +45,16 @@ Set the Node version to 22 or newer in the host's settings if the build complain
 1. Buy the domain (e.g. at Cloudflare Registrar, Namecheap or Porkbun).
 2. In the hosting dashboard, open the project → **Custom domains** → add it, then follow the DNS instructions
    (usually a CNAME record pointing to the host). HTTPS is issued automatically.
-3. Put the final address in **two places** and rebuild:
-   - `src/config/site.ts` → `seo.siteUrl`
-   - `astro.config.mjs` → `SITE_URL`
+3. Set the address in `astro.config.mjs`: `SITE_URL` to the domain and `BASE_PATH` to `'/'`. On GitHub Pages,
+   change the two `env` lines in `.github/workflows/deploy.yml` the same way.
 
 `https://palmacutzstudio.com` is a **placeholder**: it's not known to be registered or owned by the studio.
+
+### Current demo deployment
+
+Every push to `main` builds and publishes the site to **https://nagweeb.github.io/palma-cutz-studio/** via
+`.github/workflows/deploy.yml` (GitHub Pages, free). The workflow serves it from the `/palma-cutz-studio/`
+sub-folder by setting `SITE_URL` and `BASE_PATH`.
 
 ---
 

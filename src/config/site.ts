@@ -6,7 +6,7 @@
  *  file. Edit the values below, save, and rebuild (`npm run build`).
  *
  *  Sections in this file:
- *    1. seo          – domain, indexing switch, page title
+ *    1. seo          – indexing switch, page title
  *    2. business     – name, phone, address, links
  *    3. social       – social media profiles (verified only)
  *    4. ratings      – Google / Booksy rating numbers
@@ -38,8 +38,7 @@ import colorWaves from '../assets/images/color-waves.jpg';
 
 /* ── 1. SEO ──────────────────────────────────────────────── */
 export const seo = {
-  /** Final public address. Used for canonical URL, sitemap and Open Graph. */
-  siteUrl: 'https://palmacutzstudio.com',
+  // The public address (domain + sub-folder) is set in astro.config.mjs (SITE_URL / BASE_PATH).
   /**
    * DEMO SAFETY SWITCH.
    * false = search engines are told not to index the site (noindex + robots.txt Disallow).

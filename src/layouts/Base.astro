@@ -4,10 +4,12 @@ import '@fontsource-variable/manrope/wght.css';
 import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import { seo, business, hours, social, images } from '../config/site';
+import { absoluteUrl, withBase } from '../lib/url';
 
-const canonical = new URL('/', seo.siteUrl).href;
+const canonical = absoluteUrl('/', Astro.site);
 const og = await getImage({ src: images.cta.src, width: 1200, format: 'jpg', quality: 80 });
-const ogUrl = new URL(og.src, seo.siteUrl).href;
+// og.src already includes the base path
+const ogUrl = new URL(og.src, Astro.site ?? 'http://localhost').href;
 
 // Group days with identical hours for schema.org openingHoursSpecification
 const dayNames: Record<number, string> = {
@@ -65,8 +67,8 @@ const jsonLd = {
     <link rel="canonical" href={canonical} />
     <meta name="robots" content={seo.indexing ? 'index, follow, max-image-preview:large' : 'noindex, nofollow'} />
     <meta name="theme-color" content="#101010" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" href={withBase('favicon.svg')} type="image/svg+xml" />
+    <link rel="sitemap" href={withBase('sitemap-index.xml')} />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={business.name} />
