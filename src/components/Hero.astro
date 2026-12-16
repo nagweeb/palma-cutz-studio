@@ -70,6 +70,7 @@ const a = business.address;
     min-height: 100svh;
     max-height: 1100px;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: 1fr auto;
     overflow: hidden;
     isolation: isolate;
@@ -192,6 +193,11 @@ const a = business.address;
     .hero__ctas .btn { flex: 1 1 100%; }
     .hero__base { flex-direction: column; align-items: flex-start; gap: 0.5rem; padding-block: 1.25rem; }
     .hero__scroll { display: none; }
+  }
+  @media (max-width: 375px) {
+    .hero__title { font-size: 15vw; }
+    .hero__ctas .btn { padding-inline: 0.8rem; white-space: normal; text-align: center; }
+    .hero__addr { max-width: 100%; }
   }
   @media (max-width: 420px) {
     .hero__proof > div + div { padding-left: 0; border-left: 0; }

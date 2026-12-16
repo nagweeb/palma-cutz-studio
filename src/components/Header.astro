@@ -176,19 +176,29 @@ import { nav, business } from '../config/site';
   const focusables = () =>
     [...menu.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')].filter((el) => el.offsetParent !== null);
 
+  let hideTimer = 0;
+  let openFrame = 0;
+
   function openMenu() {
+    clearTimeout(hideTimer);
     menu.hidden = false;
-    requestAnimationFrame(() => menu.classList.add('is-open'));
+    menu.inert = false;
+    menu.scrollTop = 0;
+    openFrame = requestAnimationFrame(() => menu.classList.add('is-open'));
     openBtn.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
     closeBtn.focus();
   }
   function closeMenu(returnFocus = true) {
+    cancelAnimationFrame(openFrame);
     menu.classList.remove('is-open');
     openBtn.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
-    window.setTimeout(() => (menu.hidden = true), 250);
     if (returnFocus) openBtn.focus();
+    menu.inert = true;
+    clearTimeout(hideTimer);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) menu.hidden = true;
+    else hideTimer = window.setTimeout(() => (menu.hidden = true), 300);
   }
 
   openBtn.addEventListener('click', openMenu);

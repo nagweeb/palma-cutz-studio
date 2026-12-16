@@ -72,7 +72,7 @@ const items = await Promise.all(
     </div>
     <figure class="lb__fig">
       <img class="lb__img" src="" alt="" data-lb-img decoding="async" />
-      <figcaption class="lb__cap"><span class="gold" data-lb-label></span> <span data-lb-alt></span></figcaption>
+      <figcaption class="lb__cap"><span class="gold" data-lb-label></span> <span aria-live="polite" data-lb-alt></span></figcaption>
     </figure>
     <button type="button" class="lb__nav lb__nav--prev" data-lb-prev>
       <span class="sr-only">Previous photo</span><Icon name="chevron-left" size={28} />
@@ -262,6 +262,10 @@ const items = await Promise.all(
     const b = list[cur];
     img.classList.add('is-loading');
     img.onload = () => img.classList.remove('is-loading');
+    img.onerror = () => {
+      img.classList.remove('is-loading');
+      altEl.textContent = 'This photo could not load. Try the next photo.';
+    };
     img.src = b.dataset.large!;
     img.alt = b.dataset.alt!;
     label.textContent = b.dataset.label!;

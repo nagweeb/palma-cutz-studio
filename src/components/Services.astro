@@ -225,7 +225,7 @@ const dur = (m: number | null) => {
         panels[j].classList.toggle('is-active', on);
       });
       if (focus) tabs[i].focus();
-      tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+      tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     };
 
     tabs.forEach((t, i) => {

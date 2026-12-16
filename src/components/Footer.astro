@@ -1,7 +1,7 @@
 ---
 import Wordmark from './Wordmark.astro';
 import Icon from './Icon.astro';
-import { business, nav, hours, social } from '../config/site';
+import { business, nav, hours, social, seo } from '../config/site';
 import { rangeLabel } from '../lib/hours';
 
 const a = business.address;
@@ -68,6 +68,7 @@ const socialIcon = (label: string) => (label.toLowerCase().includes('insta') ? '
     </div>
   </div>
 
+  {!seo.indexing && <p class="wrap ftr__notice">Independent design concept. This is not the official Palma Cutz Studio website.</p>}
   <div class="wrap ftr__bottom">
     <p>© <span data-year>{year}</span> {business.name}. Frederick, Maryland.</p>
     <a class="ftr__top-btn" href="#top">
@@ -108,6 +109,7 @@ const socialIcon = (label: string) => (label.toLowerCase().includes('insta') ? '
   .ftr__hours div { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); padding-bottom: 0.5rem; }
   .ftr__hours dt { font-weight: 600; }
   .ftr__hours dd { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ftr__notice { margin-bottom: 1rem; color: var(--muted); font-size: 0.95rem; }
   .ftr__bottom {
     display: flex;
     justify-content: space-between;
